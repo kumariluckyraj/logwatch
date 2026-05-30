@@ -18,13 +18,13 @@ class TriggerAgent {
         stats.errorRatePercent || stats.errorRate || 0
       );
 
-      // ⛔ not enough traffic
+      //  not enough traffic
       if (stats.totalRequests < this.minRequests) return null;
 
-      // ⛔ below threshold
+      //  below threshold
       if (errorRate < this.errorThreshold) return null;
 
-      // ⛔ cooldown
+      //  cooldown
       if (Date.now() - this.lastRun < this.cooldownMs) return null;
 
       console.log("🤖 TriggerAgent activated");
@@ -43,14 +43,14 @@ class TriggerAgent {
 
       console.log("🧠 Agent Decision:", ai);
 
-      // ⚙️ EXECUTE ACTIONS
+      //  EXECUTE ACTIONS
       await runExecutionAgent({
         actions: ai.actions,
         errorRate,
         autoRollback: log.autoRollback,
       });
 
-      // 🚨 IMPORTANT: RETURN DECISION TO SERVER
+      //  IMPORTANT: RETURN DECISION TO SERVER
       return this.mapDecision(ai, errorRate);
 
     } catch (err) {

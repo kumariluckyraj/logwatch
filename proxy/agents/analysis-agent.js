@@ -6,9 +6,7 @@ async function runAnalysisAgent({ errorRate, stats }) {
   console.log("🧠 AnalysisAgent: starting analysis...");
 
   try {
-    // ==============================
-    // STEP 1: Retrieve logs via RAG
-    // ==============================
+ 
     let relevantLogs = [];
 
     try {
@@ -25,9 +23,7 @@ async function runAnalysisAgent({ errorRate, stats }) {
       return null;
     }
 
-    // ==============================
-    // STEP 1.1: FILTER IMPORTANT LOGS ONLY
-    // ==============================
+    
     const importantLogs = (relevantLogs || []).filter((l) => {
       const code = l.statusCode;
 
@@ -46,9 +42,7 @@ async function runAnalysisAgent({ errorRate, stats }) {
       return null;
     }
 
-    // ==============================
-    // STEP 2: AI PROMPT (STRUCTURED INCIDENT REPORT)
-    // ==============================
+   
     const prompt = `
 You are an autonomous SRE incident analysis agent.
 
@@ -95,9 +89,7 @@ ${topLogs
 Error Rate: ${errorRate}%
 `;
 
-    // ==============================
-    // STEP 3: CALL GROQ
-    // ==============================
+    
     const response = await fetch(
       "https://api.groq.com/openai/v1/chat/completions",
       {
@@ -121,9 +113,6 @@ Error Rate: ${errorRate}%
       return null;
     }
 
-    // ==============================
-    // STEP 4: SAFE JSON PARSE
-    // ==============================
     let ai;
 
     try {
@@ -146,9 +135,7 @@ Error Rate: ${errorRate}%
 
     console.log("🧠 AI Decision:\n", JSON.stringify(ai, null, 2));
 
-    // ==============================
-    // STEP 5: UPDATE AI STATE (FOR UI)
-    // ==============================
+   
     setAIState({
       ...ai,
       errorRate,
@@ -157,9 +144,7 @@ Error Rate: ${errorRate}%
       timestamp: Date.now(),
     });
 
-    // ==============================
-    // STEP 6: EXECUTE ACTIONS
-    // ==============================
+ 
     await runExecutionAgent({
       actions: ai.actions,
       errors: ai.errors,
@@ -171,9 +156,7 @@ Error Rate: ${errorRate}%
 
     console.log("✅ AnalysisAgent complete → ExecutionAgent triggered");
 
-    // ==============================
-    // STEP 7: RETURN RESULT (IMPORTANT)
-    // ==============================
+  
     return ai;
 
   } catch (err) {

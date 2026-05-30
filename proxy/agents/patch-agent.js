@@ -41,10 +41,10 @@ IMPORTANT RULES:
 
     let output = content.trim();
 
-    // 🧠 CLEAN RESPONSE
+    //  CLEAN RESPONSE
     output = output.replace(/^```[a-z]*\n?/gm, "").replace(/```$/gm, "").trim();
 
-    // ❌ VALIDATION (prevents bad patches)
+    //  VALIDATION (prevents bad patches)
     if (!output || output.length < 20) {
       throw new Error("AI returned empty or invalid code");
     }
