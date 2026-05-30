@@ -279,7 +279,7 @@ function AIAnalysisPanel({ stats }) {
 
   return (
     <div style={styles.section}>
-      <SectionHeader title="AI Analysis Engine" tag="GPT-AGENT" />
+      <SectionHeader title="AI Analysis Engine" tag="AI-AGENT" />
 
       {/* Stats snapshot */}
       {stats && (
